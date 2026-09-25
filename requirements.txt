@@ -1,0 +1,16 @@
+streamlit
+openai-whisper
+yt-dlp
+langchain
+langchain-groq
+langchain-community
+langchain-chroma
+chromadb
+sentence-transformers
+transformers
+torch
+torchvision
+python-dotenv
+pydub
+reportlab
+requests
