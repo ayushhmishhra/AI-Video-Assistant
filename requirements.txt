@@ -1,6 +1,6 @@
 streamlit
 openai-whisper
-yt-dlp
+yt-dlp[default]
 langchain
 langchain-groq
 langchain-community
