@@ -1,25 +1,4 @@
-import streamlit as st
-import time
-import os
-import tempfile
-from dotenv import load_dotenv
-from utils.audio_processor import process_input
-from core.transcriber import transcribe_all
-from core.summarize import summarize, generate_title
-from core.extractor import extract_action_items, extract_key_decisions, extract_questions
-from core.rag_engine import build_rag_chain, ask_question
-
-load_dotenv()
-
-# ─── Page Config ────────────────────────────────────────────────────────────────
-st.set_page_config(
-    page_title="AI Video Assistant",
-    page_icon="🎬",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
-
-# ─── Custom CSS ─────────────────────────────────────────────────────────────────
+# ─── Custom CSS ────────────────────────────────────────────────
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap');
@@ -55,8 +34,10 @@ html, body, [class*="css"] {
 .stApp::before {
     content: '';
     position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     background-image:
         linear-gradient(rgba(124, 58, 237, 0.03) 1px, transparent 1px),
         linear-gradient(90deg, rgba(124, 58, 237, 0.03) 1px, transparent 1px);
@@ -93,3 +74,9 @@ h1, h2, h3, h4, h5, h6 {
     -webkit-text-fill-color: transparent;
     background-clip: text;
 }
+
+/* KEEP THE REST OF YOUR EXISTING CSS HERE */
+
+/* At the very end of your complete CSS, close it like this: */
+</style>
+""", unsafe_allow_html=True)
